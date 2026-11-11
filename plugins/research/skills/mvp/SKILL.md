@@ -46,14 +46,13 @@ Choose the novel or riskiest capability: the one nobody already gives the user a
 
 ## Phase 4: Publish the brief
 
-Settle the project now, if it isn't settled yet: propose a slug named after the feature, and ask which folder `projects/` lives in. Write `projects/<slug>/mvp.html` and publish it with the Artifact tool. Before you write the page, load the `artifact-design` skill. Keep the first line of the file as `<!-- artifact: <url> -->` so later runs republish to the same URL. Sections:
+Settle the project now, if it isn't settled yet: propose a slug named after the feature, and ask which folder `projects/` lives in. Write `projects/<slug>/mvp.html` and publish it with the Artifact tool. Before you write the page, load the `artifact-design` skill. Keep the first line of the file as `<!-- artifact: <url> -->` so later runs republish to the same URL. Write it for a reader who wasn't in the conversation: describe the thing, don't replay the session (no phase lists, no in/out markers, no "we agreed"). Sections:
 
-1. **Idea**: one or two sentences.
-2. **Building blocks**: the list from Phase 2.
-3. **The feature**: its sentence and the pieces it needs, from Phase 3.
-4. **Out of scope**: each block with its reason and stand-in.
-5. **Open questions**: including any parked user or market questions.
-6. **Next step**: the handoff below.
+1. **What this is**: a short description of the whole idea and what it's for.
+2. **v1**: the first version, described as a product: what it does, how it works step by step, and what you get out of it.
+3. **Broader scope**: where the idea can go after v1. Summarise the other building blocks and ideas as later features, grouped where they belong together, each with a line on what it adds and why it waits.
+4. **Open questions**: including any parked user or market questions.
+5. **Next step**: the handoff below.
 
 If `business-case.md` exists, add one line pointing to the brief's URL.
 
