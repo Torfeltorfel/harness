@@ -44,18 +44,30 @@ The MVP is **one feature**: the single capability that still makes it _this_ ide
 
 Choose the novel or riskiest capability: the one nobody already gives the user and that might not work. If the sentence needs an "and" to join two capabilities that would each work alone, it's two features; keep one. Keep it a sketch, not a question round: one pass, then ask whether the split is right. Done when the user accepts it.
 
-## Phase 4: Publish the brief
+## Phase 4: Research the open questions
 
-Settle the project now, if it isn't settled yet: propose a slug named after the feature, and ask which folder `projects/` lives in. Write `projects/<slug>/mvp.html` and publish it with the Artifact tool. Before you write the page, load the `artifact-design` skill. Keep the first line of the file as `<!-- artifact: <url> -->` so later runs republish to the same URL. Write it for a reader who wasn't in the conversation: describe the thing, don't replay the session (no phase lists, no in/out markers, no "we agreed"). Sections:
+Settle the project now, if it isn't settled yet: propose a slug named after the feature, and ask which folder `projects/` lives in.
+
+List the open questions the scoping raised and sort them:
+
+- **Answerable from sources or public data**: does the core assumption hold, can the key piece be built with the tools named, are the numbers in the idea sensible. Call the Skill tool with "engineering:research" to investigate them in the background, saving the findings to `projects/<slug>/research-<topic>.md`.
+- **About users, demand or competitors**: point them to `/jobs-to-be-done` or `/market-research`; don't research them here.
+- **Only building or using it can answer**: they stay open.
+
+When the findings come back, show the user what they change and revise the feature with them: a finding that overturns a threshold, a tool or a section of the feature goes into v1, not into a footnote. Done when the user accepts the revised feature.
+
+## Phase 5: Publish the brief
+
+Write `projects/<slug>/mvp.html` and publish it with the Artifact tool. Before you write the page, load the `artifact-design` skill. Keep the first line of the file as `<!-- artifact: <url> -->` so later runs republish to the same URL. Write it for a reader who wasn't in the conversation: describe the thing, don't replay the session (no phase lists, no in/out markers, no "we agreed"). Sections:
 
 1. **What this is**: a short description of the whole idea and what it's for.
 2. **v1**: the first version, described as a product: what it does, how it works step by step, and what you get out of it.
 3. **Broader scope**: where the idea can go after v1. Summarise the other building blocks and ideas as later features, grouped where they belong together, each with a line on what it adds and why it waits.
-4. **Open questions**: including any parked user or market questions.
+4. **Open questions**: what research couldn't settle, plus any parked user or market questions. Link the research files.
 5. **Next step**: the handoff below.
 
 If `business-case.md` exists, add one line pointing to the brief's URL.
 
-## Phase 5: Hand off
+## Phase 6: Hand off
 
 Suggest the next command, with the brief as the **destination**: `/to-spec` if the feature is small enough to build in one session, otherwise `/wayfinder`. Both are in the engineering plugin. Stop there: implementation starts in those skills, never in this one.
