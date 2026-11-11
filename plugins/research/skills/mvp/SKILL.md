@@ -39,11 +39,14 @@ Treat it as brainstorming: aim for the complete list and cut nothing, because Ph
 
 Ask one question: "If only one of these building blocks worked, which one would still make it _this_ idea?" Propose your answer. Push until they name a single capability, stated as something the thing _does_ ("turns a voice memo into a task"), not a category ("productivity"). Done when the core is one sentence you both accept.
 
-## Phase 4: Cut (converge)
+## Phase 4: Scope (converge)
 
-Go through every building block that isn't the core. For each one, ask "What breaks in the core if this is left out of v1?" If nothing breaks, cut it. Call the Skill tool with "grilling" for the rounds, worded so that "yes" means **cut**. Record every cut with its reason, and the smaller alternative where one exists.
+Sort the building blocks into two short lists and show them together:
 
-Then check the "in" list as a whole: can the core run end to end with exactly these items, and would removing any one of them break it? Done when every block is marked **in** or **cut** and the "in" list passes that check.
+- **Building**: the blocks the core can't run without, each with one line on what it does in v1.
+- **Out of scope**: every other block, each with a one-line reason and the smaller stand-in where there is one ("no universe list: pass tickers by hand").
+
+Keep it a sketch, not a question round: one pass, then ask whether the split is right. Check that the core runs end to end with exactly the "building" list. Done when the user accepts the split.
 
 ## Phase 5: Publish the brief
 
@@ -52,8 +55,8 @@ Settle the project now, if it isn't settled yet: propose a slug named after the 
 1. **Idea**: one or two sentences.
 2. **Building blocks**: the list from Phase 2.
 3. **Core**: the one thing the first iteration must do.
-4. **In the MVP**: a short list.
-5. **Cut or deferred**: each item with its reason (the pushback record).
+4. **Building**: the short list from Phase 4.
+5. **Out of scope**: each block with its reason and stand-in.
 6. **Open questions**: including any parked user or market questions.
 7. **Next step**: the handoff below.
 
