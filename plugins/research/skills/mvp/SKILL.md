@@ -50,7 +50,7 @@ Settle the project now, if it isn't settled yet: propose a slug named after the 
 
 1. **Idea**: one or two sentences.
 2. **Building blocks**: the list from Phase 2.
-3. **The feature**: the core sentence and the pieces it needs, from Phase 3.
+3. **The feature**: its sentence and the pieces it needs, from Phase 3.
 4. **Out of scope**: each block with its reason and stand-in.
 5. **Open questions**: including any parked user or market questions.
 6. **Next step**: the handoff below.
