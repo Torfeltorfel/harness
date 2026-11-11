@@ -63,4 +63,4 @@ If `business-case.md` exists, add one line pointing to the brief's URL.
 
 ## Phase 6: Hand off
 
-Suggest the next command, with the brief as the **destination**: `/to-spec` if the "in" list is small enough to build in one session, otherwise `/wayfinder`. Both are in the engineering plugin. Stop there: implementation starts in those skills, never in this one.
+Suggest the next command, with the brief as the **destination**: `/to-spec` if the feature is small enough to build in one session, otherwise `/wayfinder`. Both are in the engineering plugin. Stop there: implementation starts in those skills, never in this one.
