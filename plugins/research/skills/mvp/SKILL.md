@@ -41,12 +41,12 @@ Ask one question: "If only one of these building blocks worked, which one would 
 
 ## Phase 4: Scope (converge)
 
-Sort the building blocks into two short lists and show them together:
+The MVP is **one feature**: the core, together with everything it absolutely needs to happen. Sketch it in two parts and show them together:
 
-- **Building**: the blocks the core can't run without, each with one line on what it does in v1.
-- **Out of scope**: every other block, each with a one-line reason and the smaller stand-in where there is one ("no universe list: pass tickers by hand").
+- **The feature**: the core sentence, then the few pieces it can't run without, each in one line, as parts of that one feature rather than separate features.
+- **Out of scope**: every other building block, each with a one-line reason and the smaller stand-in where there is one ("no universe list: pass tickers by hand").
 
-Keep it a sketch, not a question round: one pass, then ask whether the split is right. Check that the core runs end to end with exactly the "building" list. Done when the user accepts the split.
+If something feels like a second feature, it's out of scope. Keep it a sketch, not a question round: one pass, then ask whether the split is right. Done when the user accepts it.
 
 ## Phase 5: Publish the brief
 
@@ -54,11 +54,10 @@ Settle the project now, if it isn't settled yet: propose a slug named after the 
 
 1. **Idea**: one or two sentences.
 2. **Building blocks**: the list from Phase 2.
-3. **Core**: the one thing the first iteration must do.
-4. **Building**: the short list from Phase 4.
-5. **Out of scope**: each block with its reason and stand-in.
-6. **Open questions**: including any parked user or market questions.
-7. **Next step**: the handoff below.
+3. **The feature**: the core sentence and the pieces it needs, from Phase 4.
+4. **Out of scope**: each block with its reason and stand-in.
+5. **Open questions**: including any parked user or market questions.
+6. **Next step**: the handoff below.
 
 If `business-case.md` exists, add one line pointing to the brief's URL.
 
