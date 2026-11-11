@@ -4,7 +4,7 @@ description: Turn a rough idea into a structured map, then cut it down to the sm
 disable-model-invocation: true
 ---
 
-The user arrives with a rough, half-formed idea and no destination yet. This skill does two things, in order: **diverge** (get the idea out of their head and into a structure) and **converge** (cut that structure down to the smallest first iteration that still delivers the core). The result is an **MVP brief**, the destination you hand to `/wayfinder` or `/to-spec`.
+The user arrives with an idea and no destination yet. It can be anything from a half-formed one-liner to a full plan that's far too big for one iteration. This skill does two things, in order: **diverge** (understand the idea and get it into a structure) and **converge** (cut that structure down to the smallest first iteration that still delivers the core). The result is an **MVP brief**, the destination you hand to `/wayfinder` or `/to-spec`.
 
 Stay inside the idea itself: what the thing does, its parts, and how they relate. When a question about target users, demand or competitors comes up, write it down as an open question that points to `/jobs-to-be-done` or `/market-research`, and carry on.
 
@@ -23,13 +23,15 @@ Cut by default. The **reflexes** to name on sight: settings and config, auth and
 
 Start with the idea, not the paperwork. If the user names an existing project, read its `projects/<slug>/mvp.html` (this run updates that brief) and `business-case.md` (context only). Otherwise the project is settled in Phase 5.
 
-## Phase 1: Dump
+## Phase 1: Understand
 
-Ask the user to pour out the idea in one go, unfiltered. Hold questions until they're done, then ask once: "What else is in your head about this?" Done when they say that's everything.
+The idea comes with the invocation. If none did, ask for it in one sentence.
+
+Play back what you understood in a few sentences of your own words: what the thing does, what it's for, and how its pieces fit together. If it's clearly several ideas or far too big, say so in the summary, but don't cut anything yet. End with one question: "Is that it, or did I get something wrong?" Don't add a checklist of follow-ups or prompt for topics the user didn't bring up. Done when the user says the summary is right.
 
 ## Phase 2: Structure (diverge)
 
-Reflect the dump back as a rough **tree**: "So the core of it is X; Y and Z hang off X; W supports Y." Group loose thoughts under the parts they belong to. Add capabilities they seem to mean but haven't said, marked _suggested_. Cut nothing in this phase: the goal is the most complete picture of their own thinking.
+Turn the confirmed summary into a rough **tree**: "So the core of it is X; Y and Z hang off X; W supports Y." Group loose thoughts under the parts they belong to. Add capabilities they seem to mean but haven't said, marked _suggested_. Cut nothing in this phase: the goal is the most complete picture of their own thinking.
 
 Call the Skill tool with "grilling" to test the structure: groupings, missing parts, what depends on what. Done when the user confirms the tree as an accurate picture of their idea.
 
