@@ -48,7 +48,7 @@ Then check the "in" list as a whole: can the core run end to end with exactly th
 Settle the project now, if it isn't settled yet: propose a slug named after the core, and ask which folder `projects/` lives in. Write `projects/<slug>/mvp.html` and publish it with the Artifact tool. Before you write the page, load the `artifact-design` skill. Keep the first line of the file as `<!-- artifact: <url> -->` so later runs republish to the same URL. Sections:
 
 1. **Idea**: one or two sentences.
-2. **Structure**: the tree from Phase 3, roughly sketched.
+2. **Structure**: the tree from Phase 2, roughly sketched.
 3. **Core**: the one thing the first iteration must do.
 4. **In the MVP**: a short list.
 5. **Cut or deferred**: each item with its reason (the pushback record).
