@@ -26,7 +26,7 @@ Grouped by what they guard. Claude Code hooks aren't listed here: `/setup:hooks`
 
 ### Architecture
 
-- [dependency-cruiser](https://github.com/sverweij/dependency-cruiser): enforces import boundaries between layers (e.g. ui must not import db).
+- [dependency-cruiser](https://github.com/sverweij/dependency-cruiser): enforces import boundaries between layers (e.g. ui must not import db). `/setup:ts-deep-modules` sets it up for deep-module packages.
 - [Archify](https://github.com/tt-a1i/archify): agent skill that turns a codebase or plan into an interactive HTML diagram.
 
 ### Testing
