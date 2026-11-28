@@ -9,7 +9,7 @@ Reusable Claude Code plugins. Each project chooses its plugins in its committed 
 | `engineering` | Engineering skills from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering) (MIT, at `4ae2317`), plus `worktree`, `proof` and `characterize`. Needs `setup` (run `/setup:engineering` once per repo) and `productivity`. |
 | `productivity` | Productivity skills from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity) (MIT). Engineering skills call `grilling` from here. |
 | `research` | `/office-hours`, `jobs-to-be-done`, `market-research`, `/mvp`, which write to `projects/<slug>/` |
-| `setup` | `/setup:engineering` configures a repo for the engineering skills; `/setup:hooks` installs the safety defaults (built-in Bash sandbox and standard hooks); `/setup:ts-deep-modules` enforces deep-module package boundaries in TS repos |
+| `setup` | `/setup:engineering` configures a repo for the engineering skills; `/setup:hooks` installs the safety defaults (built-in Bash sandbox and standard hooks); `/setup:sandbox` sets up Sandcastle for unattended agents; `/setup:ts-deep-modules` enforces deep-module package boundaries in TS repos |
 
 ## Install and set up
 
@@ -118,6 +118,7 @@ Setup skills write files the project then owns; see [Harness vs project](#harnes
 
 - `/setup:engineering` (from Pocock's setup skill, made own): issue tracker, triage labels, domain docs.
 - **`/setup:hooks`**: safety defaults: the built-in Bash sandbox and the standard Claude Code hooks.
+- **`/setup:sandbox`**: Sandcastle for unattended agents: each `ready-for-agent` issue runs in a native sandbox on `agent/<issue#>` and ends as an open PR. Only when the guardrails verdict is **now**.
 - **`/setup:ts-deep-modules`**: dependency-cruiser boundaries for deep-module packages; calls `codebase-design`.
 - **Guardrails**: `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/setup/guardrails.md`.
 
@@ -180,6 +181,7 @@ Who calls whom without you typing it. A call only works when the target is model
 | **`research:mvp`** | user | own | Cut an idea to one feature, MVP brief |
 | `setup:engineering` | user | Pocock, made own | Configure a repo for the engineering skills |
 | **`setup:hooks`** | user | own | Safety defaults: Bash sandbox and standard hooks |
+| **`setup:sandbox`** | user | own | Sandcastle factory: one PR per `ready-for-agent` issue |
 | **`setup:ts-deep-modules`** | user | own | Deep-module package boundaries in TS |
 
 ## Output style

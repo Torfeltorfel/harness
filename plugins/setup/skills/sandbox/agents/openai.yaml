@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup sandbox"
+  short_description: "Set up Sandcastle: unattended agents open one PR per ready-for-agent issue"
+policy:
+  allow_implicit_invocation: false
