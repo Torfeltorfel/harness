@@ -33,9 +33,136 @@ Reusable Claude Code plugins. Each project chooses its plugins in its committed 
 
 3. **Set up the repo** (once per project): run `/setup:engineering` in a session. It asks where issues live (GitHub, GitLab, local markdown or other) and the triage labels, then writes `docs/agents/*.md` and an `## Agent skills` block in `CLAUDE.md` that the other engineering skills read.
 
-4. **Check it worked:** `/plugin` lists the plugins and their versions. Not sure which skill to use? Run `/ask-matt`.
+4. **Check it worked:** `/plugin` lists the plugins and their versions. Not sure which skill to use? See [Flow](#flow) for the whole map, or run `/ask-matt` for Pocock's flow.
 
 **Update** to a new version: `claude plugin marketplace update harness`, then start a new session.
+
+## Flow
+
+How the skills fit together: which comes when, which call which, and where the own skills sit next to Matt Pocock's. For the reasoning behind each step of Pocock's flow (when to branch, context hygiene, phase boundaries), run `/ask-matt`. This section adds what it can't know: the own skills and the call edges.
+
+**Update rule:** a PR that adds, removes, renames or rewires a skill updates this section in the same PR.
+
+Solid arrows are steps you take. Dashed arrows are calls a skill makes on its own. Own skills are **bold** in text and have a thick border in diagrams.
+
+### Main flow: idea → ship
+
+```mermaid
+flowchart TD
+  grill[grill-with-docs] --> multi{multi-session?}
+  multi -- yes --> spec[to-spec] --> tickets[to-tickets]
+  tickets --> impl[implement per ticket]
+  tickets --> implspec[implement-spec]
+  multi -- no --> impl
+  impl -.-> tdd
+  implspec -.-> tdd
+  impl -.-> review[code-review]
+  implspec -.-> review
+  review -.-> proof:::own
+  review --> pr
+  pr -.-> proof
+  pr --> retro
+  classDef own stroke-width:3px
+```
+
+- A question that needs a runnable answer detours through `/handoff` → `/prototype` → `/handoff` before `to-spec`.
+- **`worktree`** sets up an isolated checkout before feature work that shouldn't touch the current one.
+- **`proof`** fills evidence gaps (UI, React renders, library docs, logs) into `.git/proof/<branch>/<sha>/`; `pr` builds its Evidence section from that directory.
+
+### On-ramps
+
+```mermaid
+flowchart LR
+  triage --> impl[implement]
+  bugs[diagnosing-bugs] --> fix[fix + regression test]
+  wayfinder -.-> research
+  wayfinder -.-> prototype
+  wayfinder --> spec[to-spec]
+  arch[improve-codebase-architecture] --> grill[grill-with-docs]
+```
+
+- `triage`: only for issues you didn't create; it produces agent-ready issues for `implement`.
+- `wayfinder`: charts a map of decision tickets for foggy, multi-session work, then hands off at `to-spec`. Also runs [`setup/guardrails.md`](setup/guardrails.md).
+- `improve-codebase-architecture`: finds deepening opportunities; picking one is an idea for `grill-with-docs`.
+
+### Startup research (own plugin)
+
+```mermaid
+flowchart LR
+  oh[office-hours]:::own --> jtbd[jobs-to-be-done]:::own
+  oh --> mr[market-research]:::own
+  mvp:::own -.-> research
+  classDef own stroke-width:3px
+```
+
+Check-ins (`office-hours`) name the knowledge gaps; `jobs-to-be-done` and `market-research` fill them; `mvp` cuts an idea down to one feature. All write to `projects/<slug>/`.
+
+### Setup (once per repo)
+
+- `/setup:engineering` (from Pocock's setup skill, made own): issue tracker, triage labels, domain docs.
+- **`/setup:hooks`**: the standard Claude Code hooks.
+- **`/setup:ts-deep-modules`**: dependency-cruiser boundaries for deep-module packages; calls `codebase-design`.
+- **Guardrails**: `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/setup/guardrails.md`.
+
+### Call edges
+
+Who calls whom without you typing it. A call only works when the target is model-invoked.
+
+| Caller | Calls |
+|---|---|
+| `implement`, `implement-spec` | `tdd`, `code-review` |
+| `code-review` | **`proof`** |
+| `pr` | **`proof`** |
+| `tdd` | `codebase-design` |
+| `improve-codebase-architecture` | `codebase-design`, `domain-modeling`, `grilling` |
+| `wayfinder` | `prototype`, `research` |
+| `grill-me` | `grilling` |
+| `retro` | `writing-for-agents` |
+| **`proof`** (library behaviour) | `research` |
+| **`mvp`** | `research` |
+| **`setup:ts-deep-modules`** | `codebase-design` |
+
+### All skills
+
+**User** = only you can start it (`/name`). **Model** = the agent or another skill can start it too.
+
+| Skill | Invoked | Origin | For |
+|---|---|---|---|
+| `engineering:ask-matt` | user | Pocock | Which Pocock skill now? |
+| `engineering:grill-with-docs` | user | Pocock | Sharpen an idea by interview; keeps `GLOSSARY.md` and ADRs |
+| `engineering:to-spec` | user | Pocock | Turn the conversation into a spec |
+| `engineering:to-tickets` | user | Pocock | Split a spec into tracer-bullet tickets with blocking edges |
+| `engineering:implement` | user | Pocock | Build one ticket or a small change |
+| `engineering:implement-spec` | user | Pocock | Build a whole spec with parallel sub-agents |
+| `engineering:tdd` | model | Pocock | Red-green slices at agreed seams |
+| `engineering:code-review` | model | Pocock, extended | Standards + Spec review; calls `proof` |
+| `engineering:pr` | model | Pocock, extended | PR body; Evidence from `proof` |
+| `engineering:retro` | user | Pocock | Improve the environment after a session |
+| `engineering:triage` | user | Pocock | Turn incoming issues into agent-ready ones |
+| `engineering:diagnosing-bugs` | model | Pocock | Hard bugs: tight loop first, then fix |
+| `engineering:wayfinder` | user | Pocock | Map of decision tickets for foggy, multi-session work |
+| `engineering:improve-codebase-architecture` | user | Pocock | Find deepening opportunities |
+| `engineering:codebase-design` | model | Pocock | Deep-module vocabulary; design-it-twice |
+| `engineering:domain-modeling` | model | Pocock | Glossary and ADRs |
+| `engineering:prototype` | model | Pocock | Throwaway code for one design question |
+| `engineering:research` | model | Pocock | Primary-source research into a Markdown file |
+| `engineering:wizard` | model | Pocock | Bash wizard for steps only a human can do |
+| **`engineering:worktree`** | model | own | Isolated worktree for JS/TS/Node |
+| **`engineering:proof`** | model | own | Fill evidence gaps for a PR |
+| `productivity:grilling` | model | Pocock | The interview primitive |
+| `productivity:grill-me` | user | Pocock | Stateless grilling, no repo |
+| `productivity:handoff` | user | Pocock | Portable hand-off file |
+| `productivity:teach` | user | Pocock | Learn a concept over sessions |
+| `productivity:to-questionnaire` | user | Pocock | Questionnaire for someone else's knowledge |
+| `productivity:wait-what` | user | Pocock | Re-explain a message that didn't land |
+| `productivity:writing-for-agents` | model | Pocock | How to write skills and agent docs |
+| **`research:office-hours`** | model | own | Startup check-in, next steps |
+| **`research:jobs-to-be-done`** | model | own | Find what the user is trying to achieve |
+| **`research:market-research`** | model | own | Sourced startup research |
+| **`research:mvp`** | user | own | Cut an idea to one feature, MVP brief |
+| `setup:engineering` | user | Pocock, made own | Configure a repo for the engineering skills |
+| **`setup:hooks`** | user | own | Standard Claude Code hooks |
+| **`setup:ts-deep-modules`** | user | own | Deep-module package boundaries in TS |
 
 ## Output style
 
