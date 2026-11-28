@@ -50,6 +50,10 @@ Which rules to turn on is in [`lintRules.md`](lintRules.md).
 
 - [lefthook](https://github.com/evilmartians/lefthook): runs lint and typecheck on staged files before every commit.
 
+### Code intelligence
+
+- [TypeScript LSP](https://code.claude.com/docs/en/plugins/code-intelligence): gives Claude Code go-to-definition, find-references and type errors right after each edit, instead of grep and a full `tsc` run. Two parts: install the server per machine (`npm install -g typescript-language-server typescript`, and check it with `which typescript-language-server`), then enable `typescript-lsp@claude-plugins-official` in the project's `.claude/settings.json`. The plugin only says how to start the server; it doesn't ship one. It doesn't replace the typecheck in `check-before-stop` or CI. TS/JS projects only.
+
 ### Agent sandboxing
 
 - [Sandcastle](https://github.com/mattpocock/sandcastle): runs coding agents in a sandbox (macOS Seatbelt, Docker or cloud VMs) and merges their commits back from a branch.
