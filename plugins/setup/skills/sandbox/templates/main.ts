@@ -80,11 +80,15 @@ mkdirSync(target, { recursive: true });
 let linked = false;
 try {
   linked = lstatSync(worktrees).isSymbolicLink();
-} catch {}
+} catch {
+  // no such path yet
+}
 if (!linked) {
   try {
-    rmdirSync(worktrees); // only succeeds if empty; otherwise symlinkSync throws EEXIST
-  } catch {}
+    rmdirSync(worktrees);
+  } catch {
+    // missing or not empty; if not empty, symlinkSync throws EEXIST below
+  }
   symlinkSync(target, worktrees);
 }
 
@@ -121,7 +125,9 @@ for (const issue of queue) {
     // Drop the branch if the agent left nothing on it, so a retry starts clean.
     try {
       if (!git("rev-list", `origin/${base}..${branch}`)) git("branch", "-D", branch);
-    } catch {} // no branch, or a preserved worktree still has it checked out
+    } catch {
+      // no branch, or a preserved worktree still has it checked out
+    }
     process.exitCode = 1;
     continue;
   }
