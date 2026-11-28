@@ -159,6 +159,10 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 Concrete evidence that the change works. Show a before and after.
 
+Read `proof.md` from `$(git rev-parse --git-common-dir)/proof/<branch>/`, written by the `proof` skill. If its head commit isn't the current `HEAD`, call the Skill tool with `proof` first. Carry over each block and the **Not proven** list as they are; put long output in `<details>`. A PR body can't show local files: list the screenshots by path and ask the user to drag them into the PR.
+
+Without a `proof.md`:
+
 Screenshots are S-tier - when the environment is set up for it and the change is visual.
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
