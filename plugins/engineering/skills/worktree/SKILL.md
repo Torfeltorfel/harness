@@ -19,6 +19,8 @@ worktree, ask once before creating one.
 ## 2. Create it
 
 - **Prefer the `EnterWorktree` tool.** It owns placement, branch and cleanup.
+  Inside an `EnterWorktree` session, keep each Bash call to one plain
+  command: no `&&`/`;` chains, and no heredocs next to git.
 - **Otherwise** use `.worktrees/<branch>` at the repo root. Check
   `git check-ignore -q .worktrees` first; if it is not ignored, add it to
   `.gitignore` and commit that. Then
