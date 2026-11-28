@@ -1,16 +1,28 @@
 ---
 name: hooks
-description: "Install the standard Claude Code hooks into this project: safety hooks as-is, quality hooks adapted to the project's toolchain."
+description: "Install the project's safety defaults: Claude Code's built-in Bash sandbox and safety hooks as-is, quality hooks adapted to the project's toolchain."
 disable-model-invocation: true
 ---
 
-# Hooks
+# Safety defaults
 
-Installs the standard hooks into the project's committed `.claude/settings.json`, so every project gets them without a decision. No verdict table here: these always go in.
+Installs the standard safety defaults into the project's committed `.claude/settings.json`, so every project gets them without a decision: the built-in Bash sandbox, the safety hooks and the quality hooks. No verdict table here: these always go in.
 
 The templates live next to this file:
 - [`templates/hooks/`](templates/hooks/): hook scripts.
 - [`templates/settings-hooks.json`](templates/settings-hooks.json): the `hooks` block that wires them up.
+- [`templates/settings-sandbox.json`](templates/settings-sandbox.json): the `sandbox` block.
+
+## Sandbox (copy as-is, then extend the allowlist)
+
+Claude Code's built-in sandbox runs Bash inside the OS sandbox (Seatbelt on macOS, bubblewrap on Linux/WSL2): writes stay in the project and temp dirs, and network goes only to allowed hosts. `autoAllowBashIfSandboxed` lets sandboxed commands run without a permission prompt (the default is `false` since v2.1.324, so set it). It covers interactive sessions; unattended agents run in Sandcastle via `/setup:sandbox`.
+
+- **Allowlist:** the template allows only the npm and yarn registries and GitHub. Add a domain only when the project needs it (its backend, other registries); a blocked request names the host. Never add a bare `*`.
+- **Linux/WSL2:** needs `bubblewrap` and `socat` (`sudo apt-get install bubblewrap socat`). macOS needs nothing. If they're missing, say so; Claude Code then runs Bash unsandboxed.
+- **Known misfits:** add them to `sandbox.excludedCommands` only if the project uses them: `docker *` (incompatible), and `gh` on macOS when it fails TLS. Jest needs `--no-watchman`. Tests or dev servers that listen on localhost need `sandbox.network.allowLocalBinding: true` on macOS.
+- Hooks, Read/Edit/Write and MCP servers run outside the sandbox; the safety hooks below still guard those.
+
+Check the current keys against the [sandboxing docs](https://code.claude.com/docs/en/sandboxing) when you install, not memory.
 
 ## Safety hooks (copy as-is)
 
@@ -31,7 +43,8 @@ If the project has no formatter, typechecker, linter or test runner yet, leave t
 
 ## Install
 
-1. Merge the `hooks` block into `.claude/settings.json`. Keep existing hooks and other keys. Don't add a hook twice if it's already there.
+1. Merge the `hooks` and `sandbox` blocks into `.claude/settings.json`. Keep existing hooks and other keys, and union the allowlist with any domains already there. Don't add a hook twice if it's already there.
 2. Test each hook once: pipe a sample JSON input into each script (e.g. `{"tool_input":{"command":"rm -rf ~"}}` must exit 2), and run the Stop script on the current code.
+3. Test the sandbox after restarting the session: `/sandbox` shows no missing dependencies, a plain command (e.g. `ls`) runs without a prompt, `curl -sI https://example.com` is blocked, and the project's install, lint and test commands still pass sandboxed. Add any domain or exclusion they need, and nothing more.
 
-Done when the hooks are in `.claude/settings.json` and every check passes. Report which quality and test commands you chose, and any hook you left out.
+Done when the hooks and sandbox are in `.claude/settings.json` and every check passes. Report which quality and test commands you chose, the domains and exclusions you added beyond the template, and any hook you left out.

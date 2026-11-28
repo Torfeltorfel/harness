@@ -27,7 +27,7 @@ Done when every pick runs green. Report what was added and the **later** list wi
 
 ## Tools
 
-Grouped by what they guard. Claude Code hooks aren't listed here: `/setup:hooks` installs the standard set in every project. Optional hooks sit with the practice they back, e.g. **Protect existing tests**.
+Grouped by what they guard. Claude Code hooks and the built-in Bash sandbox aren't listed here: `/setup:hooks` installs them as safety defaults in every project. Optional hooks sit with the practice they back, e.g. **Protect existing tests**.
 
 ### Linting and code quality
 
@@ -56,4 +56,10 @@ Which rules to turn on is in [`lintRules.md`](lintRules.md).
 
 ### Agent sandboxing
 
-- [Sandcastle](https://github.com/mattpocock/sandcastle): runs coding agents in a sandbox (macOS Seatbelt, Docker or cloud VMs) and merges their commits back from a branch.
+- [Sandcastle](https://github.com/mattpocock/sandcastle): runs coding agents unattended in a sandbox (OS-native, Docker/Podman or cloud VMs) and brings their commits back on a branch. The engine for agents that work through `ready-for-agent` issues on their own. Interactive sessions are covered by the built-in Bash sandbox from `/setup:hooks`, not by this.
+  - **Verdict:** **now** once agents run unattended or several run in parallel. **Skip** for interactive work with one agent.
+  - **Prerequisites:** Git, Node and npm (the entry file runs with `npx tsx`), one agent CLI (Claude Code) and one sandbox provider.
+  - **Default sandbox:** local and free. `seatbelt()` on macOS 14+ needs nothing; `bwrap()` on Linux/WSL2 needs Bubblewrap. Native sandboxes use the host's tools and have no root, so use `docker()` when the agent needs tools the host lacks.
+  - **Auth:** in `.sandcastle/.env`. `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token` runs on the Claude plan, but parallel agents use up plan limits fast; `ANTHROPIC_API_KEY` is billed per token instead. Add `GH_TOKEN` for GitHub Issues or `gh`, since native sandboxes hide the host's logins.
+  - **Cloud:** only for agents that keep running with the laptop closed, or more in parallel than the machine handles. Providers: Vercel, Modal, E2B, Fly Sprites, Daytona. Check their current pricing pages for free tiers; the numbers change too often to copy here. Vercel Sandbox Hobby is non-commercial only, so it doesn't fit work projects.
+  - **Setup:** `/setup:sandbox` ([#31](https://github.com/Torfeltorfel/harness/issues/31)) runs `sandcastle init` and adds the harness layer. Until it lands, follow Sandcastle's [getting started](https://github.com/mattpocock/sandcastle/blob/main/docs/guide/getting-started.md).
