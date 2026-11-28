@@ -1,6 +1,6 @@
 {
   "name": "setup",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "description": "Per-repo setup: engineering skills config, safety defaults (Bash sandbox and hooks), Sandcastle for unattended agents, and deep-module boundaries for TS repos.",
   "author": {
     "name": "Torben Feldmann"
