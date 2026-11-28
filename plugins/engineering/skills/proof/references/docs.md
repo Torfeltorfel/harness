@@ -4,7 +4,8 @@
 
 **Produce:**
 - Installed version: `npm ls <lib>` (or the lockfile, or the ecosystem's equivalent).
-- Official source only: the library's own docs, changelog, or source at the installed version's tag. Link the exact page or line and quote the one or two sentences that matter.
+- Call the Skill tool with `research`. Pass the question (what the change relies on the library doing), the library and its installed version, and the save path: `docs.md` in the evidence directory. Wait for its result before writing anything else to `docs.md`.
+- Keep from its findings only what bears on the change: the exact page or line at the installed version's tag, and the one or two sentences that matter.
 - When the docs are silent or unclear: a minimal repro script that shows the behaviour, run against the installed version, with its output in `docs.md`.
 
 **Pin:** the version in every link and every repro (link to the version's docs or tag, not `latest` or `main`).
