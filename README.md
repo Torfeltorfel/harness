@@ -37,6 +37,20 @@ Reusable Claude Code plugins. Each project chooses its plugins in its committed 
 
 **Update** to a new version: `claude plugin marketplace update harness`, then start a new session.
 
+## Harness vs project
+
+**Rule:** the harness holds what is the same in every project; the project holds what varies. Setup skills generate project files from harness templates, or run an upstream init and add a harness layer on top. The project commits and owns what is generated, so a harness update never changes a project silently: re-run the setup skill to pick it up.
+
+| Harness (this repo) | Project |
+|---|---|
+| Skills, workflows and prompts | Project commands, paths and conventions (`CLAUDE.md`, `docs/agents/*.md`) |
+| Setup skills and their templates | What they generate: `.claude/settings.json`, `.claude/hooks/`, `.sandcastle/` |
+| The guardrails list and its verdict triggers | The picks and their config (CI, lint rules, Stryker, …) |
+| Safety defaults, incl. the default network allowlist | Extra allowlist domains the project needs |
+| | Secrets (`.env`, `.sandcastle/.env`), check commands, labels, how many agents run in parallel |
+
+**Update rule:** a PR that moves something across this line updates this table in the same PR.
+
 ## Flow
 
 How the skills fit together: which comes when, which call which, and where the own skills sit next to Matt Pocock's. For the reasoning behind each step of Pocock's flow (when to branch, context hygiene, phase boundaries), run `/ask-matt`. This section adds what it can't know: the own skills and the call edges.
@@ -99,6 +113,8 @@ flowchart LR
 Check-ins (`office-hours`) name the knowledge gaps; `jobs-to-be-done` and `market-research` fill them; `mvp` cuts an idea down to one feature. All write to `projects/<slug>/`.
 
 ### Setup (once per repo)
+
+Setup skills write files the project then owns; see [Harness vs project](#harness-vs-project).
 
 - `/setup:engineering` (from Pocock's setup skill, made own): issue tracker, triage labels, domain docs.
 - **`/setup:hooks`**: the standard Claude Code hooks.
@@ -202,4 +218,4 @@ Work on an `experimental` branch in `~/Coding/harness`; `main` is what every pro
 
 Installed plugins are cached by version: bump it (e.g. `0.4.0-exp.1`) on every pushed experimental change so updates are picked up and `/plugin` shows which build is running. Changes proposed by `/retro` go to `experimental` first.
 
-Rule: workflows and skills go in plugins. Project commands, paths and conventions stay in the project.
+Rule: workflows and skills go in plugins. Project commands, paths and conventions stay in the project. The full line is in [Harness vs project](#harness-vs-project).
