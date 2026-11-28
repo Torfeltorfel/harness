@@ -9,7 +9,7 @@ Reusable Claude Code plugins. Each project chooses its plugins in its committed 
 | `engineering` | Engineering skills from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering) (MIT, at `4ae2317`), plus `worktree`. Needs `setup` (run `/setup:engineering` once per repo) and `productivity`. |
 | `productivity` | Productivity skills from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity) (MIT). Engineering skills call `grilling` from here. |
 | `research` | `/office-hours`, `jobs-to-be-done`, `market-research`, `/mvp`, which write to `projects/<slug>/` |
-| `setup` | `/setup:engineering` configures a repo for the engineering skills; `/setup:hooks` installs the standard Claude Code hooks; `/setup:ts-deep-modules` enforces deep-module package boundaries in TS repos; `/setup:guardrails` picks the CI and guardrails the project needs now from the tooling list |
+| `setup` | `/setup:engineering` configures a repo for the engineering skills; `/setup:hooks` installs the standard Claude Code hooks; `/setup:ts-deep-modules` enforces deep-module package boundaries in TS repos |
 
 ## Install and set up
 
@@ -46,7 +46,7 @@ The project snippet above sets `outputStyle: Concise`, which leads with the resu
 
 ## Tooling
 
-[`guardrailsList.md`](plugins/setup/skills/guardrails/guardrailsList.md): CI practices and tools for projects, grouped by type. `/setup:guardrails` picks from it.
+[`docs/guardrails.md`](docs/guardrails.md): CI practices and tools for projects, grouped by type, with lint rules in [`docs/lintRules.md`](docs/lintRules.md). Run `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/docs/guardrails.md` in a project to pick and set up what it needs now.
 
 ## Experimenting with harness changes
 

@@ -25,7 +25,7 @@ The template assumes Prettier and npm scripts named `typecheck` and `lint`. Read
 - **Format on edit** (`PostToolUse`): the project's formatter on the edited file (e.g. `biome format --write`, `ruff format`). Never fails the edit.
 - **Check before stopping** (`Stop`): the project's typecheck and lint commands. If they fail, Claude keeps working and sees the errors. Keep the `stop_hook_active` guard so it can't loop.
 
-If the project has no formatter, typechecker or linter yet, leave that hook out, and point to `/setup:guardrails` to add the tool.
+If the project has no formatter, typechecker or linter yet, leave that hook out, and point to `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/docs/guardrails.md` to add the tool.
 
 ## Install
 

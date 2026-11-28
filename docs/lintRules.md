@@ -1,6 +1,6 @@
 # Lint rules
 
-Rules worth turning on beyond a linter's defaults, grouped by the failure they prevent. `/setup:guardrails` judges them like the tools in [`guardrailsList.md`](guardrailsList.md). Rule names are for Oxlint; check them against `oxlint --rules` for the installed version.
+Rules worth turning on beyond a linter's defaults, grouped by the failure they prevent. Judged together with the tools in [`guardrails.md`](guardrails.md). Rule names are for Oxlint; check them against `oxlint --rules` for the installed version.
 
 ## React: re-renders and render loops
 

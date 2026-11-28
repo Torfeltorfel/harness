@@ -1,6 +1,15 @@
-# Guardrails list
+# Guardrails
 
-Everything worth considering for a project's CI and guardrails. `/setup:guardrails` reads this list and picks what fits the project right now.
+Everything worth considering for a project's CI and guardrails. Run it with `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/docs/guardrails.md`.
+
+**Be the skeptic.** Each entry costs setup, maintenance and speed, so only what pays off at the project's *current* stage goes in.
+
+1. **Read the project:** its stage (spike, early build, live with users), who works on it, what it already has (CI, hooks, lint, tests, deploys), and where it actually breaks today.
+2. **Judge every entry** here and in [`lintRules.md`](lintRules.md): **now**, **later** (name the trigger, e.g. "once there is a second contributor"), or **skip** (say why). A new project usually needs only a few things now. Never adopt the whole list.
+3. **Small set:** if the **now** list is two or three items with no open questions, present the verdicts as one short table and set them up directly; no map needed.
+4. **Otherwise chart a map.** Destination: every **now** pick runs green on the current code. Notes: carry execution into the map (set up each pick, using its current docs, not memory), and keep the now / later / skip verdicts with their triggers.
+
+Done when every pick runs green. Report what was added and the **later** list with its triggers.
 
 ## CI practices
 
