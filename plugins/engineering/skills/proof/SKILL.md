@@ -11,7 +11,7 @@ Collect the **evidence** a change needs beyond its tests, and store it where `pr
 
 - Fixed point: the one the caller passed, else the merge-base with the default branch. Diff: `git diff <fixed-point>...HEAD`.
 - Spec: the one the caller passed, else issue references in the commit messages.
-- Evidence directory: `$(git rev-parse --git-common-dir)/proof/<branch>/`. It lives outside the working tree and is shared by all worktrees of the repo. Empty it before writing, so it always matches one head commit.
+- Evidence directory: `$(git rev-parse --git-common-dir)/proof/<branch>/<head-sha>/`. It lives outside the working tree, is shared by all worktrees of the repo, and its name says which commit the evidence belongs to. Delete the other `<head-sha>` directories of this branch.
 
 ### 2. Apply every rule
 
@@ -29,26 +29,14 @@ When evidence can't be produced (no running app, no login, no access), record it
 
 Done when every rule has been checked, and each rule that applied has an evidence file or a **not proven** line.
 
-### 3. Write `proof.md`
+### 3. Write the evidence files
 
-Write the index into the evidence directory:
+One file per rule that applied, into the evidence directory. Each file stands alone: `pr` reads the directory, not an index.
 
-```markdown
-# Proof: <branch>
+- Text evidence as Markdown, opening with the rerun command or link and one line on what it shows, then up to 3 lines of output, with the full output in `<details>`: `tests.md`, `react-renders.md`, `docs.md`, `logs.md`.
+- Images and snapshots named by screen, state and viewport: `ui-before-mobile.png`, `ui-after-mobile.png`, `ui-after-dialog.aria.yml`.
+- `not-proven.md`: one line per gap, what and why. Only when there are gaps.
 
-Base: <sha> · Head: <sha>
-
-## <rule>
-<rerun command or link> · <one line on what it shows>
-<up to 3 lines of output>
-Files: <evidence files for this rule>
-
-## Not proven
-- <what> : <why>
-```
-
-Name evidence files by rule and state: `ui-before-mobile.png`, `ui-after-mobile.png`, `react-renders.txt`, `logs.md`.
-
-When no rule applied beyond tests, `proof.md` lists the tests and says **no evidence gap**.
+When no rule applied beyond tests, `tests.md` lists the tests and says **no evidence gap**.
 
 Report to the caller in one line: the rules that applied, plus the **not proven** count.

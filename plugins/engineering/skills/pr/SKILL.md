@@ -159,9 +159,13 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 Concrete evidence that the change works. Show a before and after.
 
-Read `proof.md` from `$(git rev-parse --git-common-dir)/proof/<branch>/`, written by the `proof` skill. If its head commit isn't the current `HEAD`, call the Skill tool with `proof` first. Carry over each block and the **Not proven** list as they are; put long output in `<details>`. A PR body can't show local files: list the screenshots by path and ask the user to drag them into the PR.
+Check out the evidence directory `$(git rev-parse --git-common-dir)/proof/<branch>/<HEAD sha>/`, written by the `proof` skill. If it doesn't exist, call the Skill tool with `proof` first. Then build Evidence from every file in it:
 
-Without a `proof.md`:
+- Markdown files (`tests.md`, `docs.md`, `logs.md`, ...): carry them over as they are, long output in `<details>`.
+- `not-proven.md`: carry it over under **Not proven**.
+- Images and snapshots: a PR body can't show local files, so list them by path and ask the user to drag them into the PR.
+
+When `proof` can't run:
 
 Screenshots are S-tier - when the environment is set up for it and the change is visual.
 
