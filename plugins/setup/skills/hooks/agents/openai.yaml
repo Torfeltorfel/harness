@@ -1,5 +1,5 @@
 interface:
   display_name: "Setup hooks"
-  short_description: "Install the standard Claude Code hooks"
+  short_description: "Install the safety defaults: Bash sandbox and hooks"
 policy:
   allow_implicit_invocation: false

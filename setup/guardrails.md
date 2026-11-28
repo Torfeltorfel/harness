@@ -27,7 +27,7 @@ Done when every pick runs green. Report what was added and the **later** list wi
 
 ## Tools
 
-Grouped by what they guard. Claude Code hooks aren't listed here: `/setup:hooks` installs the standard set in every project. Optional hooks sit with the practice they back, e.g. **Protect existing tests**.
+Grouped by what they guard. Claude Code hooks and the built-in Bash sandbox aren't listed here: `/setup:hooks` installs them as safety defaults in every project. Optional hooks sit with the practice they back, e.g. **Protect existing tests**.
 
 ### Linting and code quality
 
