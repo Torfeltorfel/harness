@@ -10,4 +10,4 @@
 
 **Pin:** viewport size, device scale factor, colour scheme, locale, timezone, and the test data on screen. Wait for network idle and for fonts to load before each screenshot.
 
-**Limit:** screenshots show the states you captured, nothing else. The accessibility tree shows roles and names, not whether the page is usable with a screen reader. If before can't run (migrations, changed env), capture after only and add a **not proven** line for before.
+**Limit:** screenshots show the states you captured, nothing else. The accessibility tree shows roles and names, not whether the page is usable with a screen reader. If before can't run (migrations, changed env), capture after only and add a line for before to `not-proven.md`.
