@@ -118,7 +118,7 @@ Setup skills write files the project then owns; see [Harness vs project](#harnes
 
 - `/setup:engineering` (from Pocock's setup skill, made own): issue tracker, triage labels, domain docs.
 - **`/setup:hooks`**: safety defaults: the built-in Bash sandbox and the standard Claude Code hooks.
-- **`/setup:sandbox`**: Sandcastle for unattended agents: each `ready-for-agent` issue runs in a native sandbox on `agent/<issue#>` and ends as an open PR. Only when the guardrails verdict is **now**.
+- **`/setup:sandbox`**: Sandcastle for unattended agents: each `ready-for-agent` issue runs in a native sandbox on `agent/<issue#>` and ends as an open PR, locally or from a GitHub Actions workflow when the issue is labelled. Only when the guardrails verdict is **now**.
 - **`/setup:ts-deep-modules`**: dependency-cruiser boundaries for deep-module packages; calls `codebase-design`.
 - **Guardrails**: `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/setup/guardrails.md`.
 

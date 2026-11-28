@@ -9,7 +9,8 @@ disable-model-invocation: true
 Makes the sandbox factory plug-and-play in a project: after this, `npx tsx .sandcastle/main.ts` takes the next `ready-for-agent` issue to an open PR. Run it only when [`setup/guardrails.md`](https://github.com/Torfeltorfel/harness/blob/main/setup/guardrails.md) judges Sandcastle **now** (agents run unattended or several in parallel).
 
 It runs upstream `sandcastle init`, then replaces its entry file and prompt with the harness layer next to this file:
-- [`templates/main.ts`](templates/main.ts): picks issues on the host, runs each in `seatbelt()` (macOS) or `bwrap()` (Linux/WSL2) on its own branch `agent/<issue#>`, then pushes the branch and opens a PR with `Closes #n`. It never merges, never touches the default branch, never closes issues. `--dry-run` shows what would run.
+- [`templates/main.ts`](templates/main.ts): picks issues on the host (skipping ones with an open agent PR or an open "blocked by" dependency), runs each in `seatbelt()` (macOS) or `bwrap()` (Linux/WSL2) on its own branch `agent/<issue#>`, then pushes the branch and opens a PR with `Closes #n`. It never merges, never touches the default branch, never closes issues. `--dry-run` shows what would run; `--watch` streams the agent's steps to stdout instead of `.sandcastle/logs/`.
+- [`templates/agent.yml`](templates/agent.yml): optional GitHub Actions workflow. Labelling an issue runs `main` for it in `bwrap()` on an Ubuntu runner.
 - [`templates/prompt.md`](templates/prompt.md): the agent follows `/engineering:implement`'s steps (that skill is user-only, so the prompt calls `engineering:tdd` and `engineering:code-review` directly), decides instead of asking, runs the checks, commits, and ends with a COMPLETE or BLOCKED signal.
 
 The project owns what this writes (see Harness vs project in the harness README). Check flags and APIs against the [Sandcastle docs](https://github.com/mattpocock/sandcastle/tree/main/docs/guide) when you run this, not memory.
@@ -31,6 +32,12 @@ Stop and say what's missing if any of these fail:
 4. **Secrets.** `.sandcastle/.env.example` lists `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`; parallel agents use up plan limits fast, `ANTHROPIC_API_KEY` is the per-token alternative) and `GH_TOKEN`. The prompt only reads the issue, so rewrite init's `GH_TOKEN` comment (it asks for read-write) to a fine-grained token for this repo with read-only Issues and Metadata; the host's own `gh` does the push and PR. Tell the user to comment out `GH_HOST` unless they use GitHub Enterprise. Make sure `.sandcastle/.gitignore` covers `.env`, `logs/` and `worktrees` (no trailing slash: step 5 turns it into a symlink, which `worktrees/` doesn't match).
 5. **Keep tools out of the worktrees.** `main` links `.sandcastle/worktrees/` to a dedicated folder under `$TMPDIR`, because yarn 1 and vitest read `package.json` and `.yarnrc` in every parent folder and the sandbox denies those inside the repo ([research](https://github.com/Torfeltorfel/harness/blob/main/docs/research/sandcastle-seatbelt-yarn1.md)). The link still sits in the repo, so if lint, format, typecheck, tests or mutation testing (e.g. Stryker) glob the whole repo, add `.sandcastle/` to their ignores.
 6. **Script.** Add `"sandcastle": "tsx .sandcastle/<main file>"` to `package.json`, with `tsx` as a devDependency if it isn't there.
+
+7. **CI (optional, when the user wants agents started from GitHub).** Copy [`templates/agent.yml`](templates/agent.yml) to `.github/workflows/agent.yml` and adapt the marked lines: the AFK label, the Node version and the install with the project's package manager and cache. Then tell the user to create three repository secrets, all fine-grained and limited to this repo:
+   - `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`.
+   - `AGENT_ISSUES_TOKEN`: Issues read-only. It goes into the sandbox as `GH_TOKEN`.
+   - `AGENT_PR_TOKEN`: Contents and Pull requests read/write. It stays on the host as `HOST_GH_TOKEN`. It can't be `GITHUB_TOKEN`, because PRs opened with that token don't trigger the project's CI.
+   The workflow checks out without stored credentials, since the sandbox can read `.git/config`. `main` passes the host token only to its own `gh`, `git fetch` and `git push`. Don't rename `HOST_GH_TOKEN` to `GH_TOKEN`: Sandcastle fills empty `.sandcastle/.env` keys from the job's environment.
 
 ## Check
 
