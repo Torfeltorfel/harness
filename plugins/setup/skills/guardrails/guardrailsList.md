@@ -25,6 +25,7 @@ Which rules to turn on is in [`lintRules.md`](lintRules.md).
 
 - [anti-slop](https://github.com/dmmulroy/anti-slop): Oxlint rules that reject sloppy TS/JS patterns (e.g. double `as` casts, module mocking). You copy the rules into your repo instead of installing a package.
 - [knip](https://knip.dev): finds unused files, exports and dependencies.
+- [React Doctor](https://www.react.doctor): React health scan with a 0–100 score: complexity of components and hooks, duplicate JSX, correctness, accessibility and bundle size; optional unused-code and circular-import rules. Runs as a CLI or an oxlint plugin; `--scope changed` limits PR scans to new findings. React projects only. Pin the version and turn off telemetry (`--no-telemetry`, or `REACT_DOCTOR_NO_TELEMETRY=1` in CI). Don't install its agent skill: it fetches and follows a playbook that can change at the source without a version bump.
 
 ### Architecture
 
