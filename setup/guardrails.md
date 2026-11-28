@@ -1,6 +1,6 @@
 # Guardrails
 
-Everything worth considering for a project's CI and guardrails. Run it with `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/docs/guardrails.md`.
+Everything worth considering for a project's CI and guardrails. Run it with `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/setup/guardrails.md`.
 
 **Be the skeptic.** Each entry costs setup, maintenance and speed, so only what pays off at the project's *current* stage goes in.
 
