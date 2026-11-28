@@ -22,12 +22,12 @@ Done when every pick runs green. Report what was added and the **later** list wi
 - **Scope PR scans to the diff:** health checks such as React Doctor report only the new issues on PRs and track the trend on `main`.
 - **Least-privilege permissions:** give each workflow and job only the `permissions` it needs.
 - **Auto-merge safe dependency bumps:** merge Dependabot's minor and patch updates once every check passes. Majors and GitHub Actions bumps stay manual.
-- **Protect existing tests:** fail the PR when it deletes a test that exists on the base branch, or weakens one (fewer test cases or assertions, looser matchers, skip markers). Run the `protect-tests.sh` hook in CI mode: `.claude/hooks/protect-tests.sh --ci origin/${{ github.base_ref }}`, after a checkout with `fetch-depth: 0`. Skip the job when the PR has a `test-change-approved` label, set by a human after reviewing the test change. In-session hooks can be routed around; this check can't. Back it with the runner's own guard against focused tests (Vitest `allowOnly: false`, Playwright `forbidOnly: !!process.env.CI`, Mocha `--forbid-only`) and the test lint rules in [`lintRules.md`](lintRules.md#tests-disabled-focused-and-empty-tests).
+- **Protect existing tests:** stop agents getting to green by weakening a test that exists on the base branch (fewer test cases or assertions, looser matchers, skip markers, deleted tests). Optional Claude Code hooks for Edit/Write and Bash, plus the same check in CI on the PR diff, which is the part an agent can't route around. Pays off once agents change code without a human reading every test diff. Setup and limits: [`protect-tests/`](protect-tests/README.md).
 - **Mirror CI locally:** a pre-commit hook runs the same lint and typecheck on staged files, so CI rarely catches surprises.
 
 ## Tools
 
-Grouped by what they guard. Claude Code hooks aren't listed here: `/setup:hooks` installs the standard set in every project.
+Grouped by what they guard. Claude Code hooks aren't listed here: `/setup:hooks` installs the standard set in every project. Optional hooks sit with the practice they back, e.g. **Protect existing tests**.
 
 ### Linting and code quality
 

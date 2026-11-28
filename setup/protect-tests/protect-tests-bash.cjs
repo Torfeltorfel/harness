@@ -2,7 +2,7 @@
 // Vendored unchanged (below this header) from karanb192/claude-code-hooks,
 // plugins/protect-tests/protect-tests.js at commit ccf47e727c313b68df19237ef518deac35b67563.
 // MIT License, Copyright (c) 2026 Karan Bansal: see LICENSE-karanb192 next to this file.
-// /setup:hooks wires it on Bash only, to block deleting, renaming away or skip-marking
+// setup/protect-tests/README.md wires it on Bash only, to block deleting, renaming away or skip-marking
 // test files from the shell. protect-tests.sh covers Edit and Write.
 /**
  * Protect Tests - PreToolUse Hook for Bash|Edit|MultiEdit|Write
