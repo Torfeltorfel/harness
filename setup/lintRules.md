@@ -26,3 +26,13 @@ With the React Compiler, the `correctness` rules above matter more: code that br
 ## Disable comments
 
 Agents silence a rule instead of fixing the code. Run Oxlint with `--report-unused-disable-directives`. Oxlint cannot forbid disables for specific rules; flag new disable comments in the diff instead.
+
+## Tests: disabled, focused and empty tests
+
+Agents get a red suite green by skipping a test, focusing another, or dropping its assertions. These rules parse the code, so they back up the line-counting `protect-tests` hook and its CI check. They flag every skip in a file, not only new ones, and can't see a removed assertion. They need the `jest` or `vitest` plugin enabled.
+
+- `jest/no-disabled-tests`: `.skip`, `xit` and `xdescribe`.
+- `jest/no-focused-tests`: `.only`, `fit` and `fdescribe`, which silently skip every other test.
+- `jest/no-commented-out-tests`: a test commented out instead of deleted.
+- `jest/expect-expect`: a test with no assertion. Set `assertFunctionNames` if the project asserts through helpers.
+- `jest/no-restricted-matchers`: ban loose matchers such as `toBeTruthy`, `toBeDefined` and `toBeFalsy` where an exact value is known.
