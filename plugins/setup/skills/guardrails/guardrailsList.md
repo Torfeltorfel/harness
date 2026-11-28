@@ -21,6 +21,8 @@ Grouped by what they guard. Claude Code hooks aren't listed here: `/setup:hooks`
 
 ### Linting and code quality
 
+Which rules to turn on is in [`lintRules.md`](lintRules.md).
+
 - [anti-slop](https://github.com/dmmulroy/anti-slop): Oxlint rules that reject sloppy TS/JS patterns (e.g. double `as` casts, module mocking). You copy the rules into your repo instead of installing a package.
 - [knip](https://knip.dev): finds unused files, exports and dependencies.
 
