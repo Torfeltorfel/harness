@@ -1,6 +1,6 @@
 # Logs and findings
 
-**Proves:** that the bug happened, how often, and where, as seen in logs, error tracking, or production data. This is **evidence, not proof**: label it that way in `proof.md`.
+**Proves:** that the bug happened, how often, and where, as seen in logs, error tracking, or production data. This is **evidence, not proof**: label it that way at the top of `logs.md`.
 
 **Produce:** a short summary in `logs.md`:
 - the query or filter, exactly as run
