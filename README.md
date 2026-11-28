@@ -173,7 +173,7 @@ The project snippet above sets `outputStyle: Concise`, which leads with the resu
 
 ## Tooling
 
-[`setup/guardrails.md`](setup/guardrails.md): CI practices and tools for projects, grouped by type, with lint rules in [`setup/lintRules.md`](setup/lintRules.md). Run `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/setup/guardrails.md` in a project to pick and set up what it needs now.
+[`setup/guardrails.md`](setup/guardrails.md): CI practices and tools for projects, grouped by type, with lint rules in [`setup/lintRules.md`](setup/lintRules.md) and optional hooks such as [`setup/protect-tests/`](setup/protect-tests/README.md). Run `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/setup/guardrails.md` in a project to pick and set up what it needs now.
 
 ## Experimenting with harness changes
 

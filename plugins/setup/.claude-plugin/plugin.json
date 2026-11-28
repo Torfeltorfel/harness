@@ -1,6 +1,6 @@
 {
   "name": "setup",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Per-repo setup: engineering skills config, standard Claude Code hooks, and deep-module boundaries for TS repos.",
   "author": {
     "name": "Torben Feldmann"
