@@ -19,24 +19,14 @@ Check each rule against the diff, top to bottom. Several can apply. Read a refer
 
 | When | Do |
 |---|---|
-| Tests in the diff cover the behaviour | Reference them: test name and rerun command. No rerun. |
+| Tests in the diff cover the behaviour | List them in `tests.md`: test name and rerun command. No rerun. |
 | The diff touches UI (components, styles, pages) | [`references/ui.md`](references/ui.md) |
 | The diff changes React render behaviour (effects, context values, memoization, state placement) | [`references/react-renders.md`](references/react-renders.md) |
 | The fix or workaround relies on how a library behaves | [`references/docs.md`](references/docs.md) |
 | The bug was found in logs or production | [`references/logs.md`](references/logs.md) |
 
-When evidence can't be produced (no running app, no login, no access), record it as **not proven** with the reason and move on. A gap stated plainly is evidence too; never fill it with a description of what would have happened.
+Each rule writes its own file into the evidence directory, named in its reference. Markdown files open with the rerun command or link and one line on what it shows, with long output in `<details>`.
 
-Done when every rule has been checked, and each rule that applied has an evidence file or a **not proven** line.
+When evidence can't be produced (no running app, no login, no access), add a line to `not-proven.md` with what and why, and move on. A gap stated plainly is evidence too; never fill it with a description of what would have happened.
 
-### 3. Write the evidence files
-
-One file per rule that applied, into the evidence directory. Each file stands alone: `pr` reads the directory, not an index.
-
-- Text evidence as Markdown, opening with the rerun command or link and one line on what it shows, then up to 3 lines of output, with the full output in `<details>`: `tests.md`, `react-renders.md`, `docs.md`, `logs.md`.
-- Images and snapshots named by screen, state and viewport: `ui-before-mobile.png`, `ui-after-mobile.png`, `ui-after-dialog.aria.yml`.
-- `not-proven.md`: one line per gap, what and why. Only when there are gaps.
-
-When no rule applied beyond tests, `tests.md` lists the tests and says **no evidence gap**.
-
-Report to the caller in one line: the rules that applied, plus the **not proven** count.
+Done when every rule has been checked, and each rule that applied has an evidence file or a line in `not-proven.md`. Report to the caller in one line: the rules that applied, plus the number of gaps.
