@@ -118,7 +118,9 @@ for (const issue of queue) {
   try {
     result = await run({
       name: branch,
-      agent: claudeCode(MODEL),
+      // Session capture looks for the transcript under the symlinked worktree path, but
+      // Claude writes it under the real one, so capture fails the run. Off until sandcastle#530.
+      agent: claudeCode(MODEL, { captureSessions: false }),
       sandbox: process.platform === "darwin" ? seatbelt(sandboxOptions) : bwrap(sandboxOptions),
       promptFile: ".sandcastle/prompt.md",
       promptArgs: { ISSUE_NUMBER: issue.number },

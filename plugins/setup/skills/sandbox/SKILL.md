@@ -10,7 +10,7 @@ Makes the sandbox factory plug-and-play in a project: after this, `npx tsx .sand
 
 It runs upstream `sandcastle init`, then replaces its entry file and prompt with the harness layer next to this file:
 - [`templates/main.ts`](templates/main.ts): picks issues on the host, runs each in `seatbelt()` (macOS) or `bwrap()` (Linux/WSL2) on its own branch `agent/<issue#>`, then pushes the branch and opens a PR with `Closes #n`. It never merges, never touches the default branch, never closes issues. `--dry-run` shows what would run.
-- [`templates/prompt.md`](templates/prompt.md): the agent works the issue through `/engineering:implement`, decides instead of asking, runs the checks, commits, and ends with a COMPLETE or BLOCKED signal.
+- [`templates/prompt.md`](templates/prompt.md): the agent follows `/engineering:implement`'s steps (that skill is user-only, so the prompt calls `engineering:tdd` and `engineering:code-review` directly), decides instead of asking, runs the checks, commits, and ends with a COMPLETE or BLOCKED signal.
 
 The project owns what this writes (see Harness vs project in the harness README). Check flags and APIs against the [Sandcastle docs](https://github.com/mattpocock/sandcastle/tree/main/docs/guide) when you run this, not memory.
 
@@ -42,6 +42,6 @@ Don't start a real run from this skill: the first one is the human's call. Done 
 ## Known gaps (from the pilot, harness#32)
 
 - **Plugins in the sandbox:** native sandboxes hide `~/.claude`, so `main` installs the harness plugins inside the sandbox on start. This works in `seatbelt()`. If it ever fails, the agent stops as BLOCKED instead of working without the harness flow.
-- **Worktree link:** a workaround until Sandcastle can set the worktree location (sandcastle#530). Not yet confirmed: whether session capture follows the link; if it fails, pass `{ captureSessions: false }` to `claudeCode()`.
+- **Worktree link:** a workaround until Sandcastle can set the worktree location (sandcastle#530). Session capture doesn't follow the link and fails the run, so `main` turns it off (`captureSessions: false`): no per-run usage stats or resume.
 - **Claude Code's own files outside the worktree:** it keeps a temp dir at `/tmp/claude-<uid>` (owned by host sessions, so `EPERM` in the sandbox) and, inside a worktree, reads the main checkout's git-ignored `.claude/settings.local.json` and `CLAUDE.local.md`. `main` mounts a private `/tmp/sandcastle-<uid>-<repo>` as `CLAUDE_CODE_TMPDIR` and those local files read-only. Check the local files hold nothing secret before a run.
 - **Claude Code's own sandbox:** `/setup:hooks` enables it in `.claude/settings.json`, but macOS can't nest Seatbelt, so inside `seatbelt()` Claude Code runs Bash without it. That is expected: Sandcastle is the containment layer here.
