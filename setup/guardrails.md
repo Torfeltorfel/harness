@@ -41,6 +41,7 @@ Which rules to turn on is in [`lintRules.md`](lintRules.md).
 
 - [dependency-cruiser](https://github.com/sverweij/dependency-cruiser): enforces import boundaries between layers (e.g. ui must not import db). `/setup:ts-deep-modules` sets it up for deep-module packages.
 - [Archify](https://github.com/tt-a1i/archify): agent skill that turns a codebase or plan into an interactive HTML diagram.
+- [CodeCharta](https://github.com/MaibornWolff/codecharta): hotspot map from git history. It lays change frequency, file age, authors and files that change together over complexity on an interactive 3D city map. Free (BSD-3), runs locally in Docker or the browser. React Doctor and Archify measure the code as it is now; this shows where it keeps changing, which is where refactoring pays off. Pays off once the repo has a few hundred commits. For a quick text-only ranking instead: `npx -y -p code-complexity@4.4.4 -p esprima@4.0.1 code-complexity . --sort score` (churn × size; it crashes without `esprima`).
 
 ### Testing
 
