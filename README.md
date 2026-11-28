@@ -6,7 +6,7 @@ Reusable Claude Code plugins. Each project chooses its plugins in its committed 
 
 | Plugin | What it gives you |
 |---|---|
-| `engineering` | Engineering skills from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering) (MIT, at `4ae2317`), plus `worktree` and `proof`. Needs `setup` (run `/setup:engineering` once per repo) and `productivity`. |
+| `engineering` | Engineering skills from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering) (MIT, at `4ae2317`), plus `worktree`, `proof` and `characterize`. Needs `setup` (run `/setup:engineering` once per repo) and `productivity`. |
 | `productivity` | Productivity skills from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity) (MIT). Engineering skills call `grilling` from here. |
 | `research` | `/office-hours`, `jobs-to-be-done`, `market-research`, `/mvp`, which write to `projects/<slug>/` |
 | `setup` | `/setup:engineering` configures a repo for the engineering skills; `/setup:hooks` installs the standard Claude Code hooks; `/setup:ts-deep-modules` enforces deep-module package boundaries in TS repos |
@@ -67,6 +67,7 @@ flowchart TD
 
 - A question that needs a runnable answer detours through `/handoff` → `/prototype` → `/handoff` before `to-spec`.
 - **`worktree`** sets up an isolated checkout before feature work that shouldn't touch the current one.
+- **`characterize`** pins existing behavior with characterization tests before a change touches untested code: before the `tdd` loop, or before the fix in `diagnosing-bugs`.
 - **`proof`** fills evidence gaps (UI, React renders, library docs, logs) into `.git/proof/<branch>/<sha>/`; `pr` builds its Evidence section from that directory.
 
 ### On-ramps
@@ -149,6 +150,7 @@ Who calls whom without you typing it. A call only works when the target is model
 | `engineering:wizard` | model | Pocock | Bash wizard for steps only a human can do |
 | **`engineering:worktree`** | model | own | Isolated worktree for JS/TS/Node |
 | **`engineering:proof`** | model | own | Fill evidence gaps for a PR |
+| **`engineering:characterize`** | model | own | Pin existing behavior before changing untested code |
 | `productivity:grilling` | model | Pocock | The interview primitive |
 | `productivity:grill-me` | user | Pocock | Stateless grilling, no repo |
 | `productivity:handoff` | user | Pocock | Portable hand-off file |

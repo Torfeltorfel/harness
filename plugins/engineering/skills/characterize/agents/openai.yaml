@@ -1,0 +1,3 @@
+interface:
+  display_name: "Characterize"
+  short_description: "Pin existing behavior before changing untested code"
