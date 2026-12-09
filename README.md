@@ -3,13 +3,15 @@
 Reusable Claude Code plugins. Each project chooses its plugins in its committed `.claude/settings.json`.
 
 > **Credit:** the `engineering` and `productivity` skills and `/setup:engineering` started as a copy of Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, copied at commit `4ae2317`). This repo is my own setup built on that work and changes it freely; see the licenses in [`plugins/engineering/LICENSE-mattpocock`](plugins/engineering/LICENSE-mattpocock), [`plugins/setup/LICENSE-mattpocock`](plugins/setup/LICENSE-mattpocock) and [`plugins/productivity/LICENSE`](plugins/productivity/LICENSE).
+>
+> `/setup:create-verification-skill` and `/setup:maintain-verification-skill` are copied from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, at `e8c120c`), adapted to Claude Code paths; see [`plugins/setup/LICENSE-pstack`](plugins/setup/LICENSE-pstack).
 
 | Plugin | What it gives you |
 |---|---|
 | `engineering` | Engineering skills from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering) (MIT, at `4ae2317`), plus `worktree`, `proof` and `characterize`. Needs `setup` (run `/setup:engineering` once per repo) and `productivity`. |
 | `productivity` | Productivity skills from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity) (MIT). Engineering skills call `grilling` from here. |
 | `research` | `/office-hours`, `jobs-to-be-done`, `market-research`, `/mvp`, which write to `projects/<slug>/` |
-| `setup` | `/setup:engineering` configures a repo for the engineering skills; `/setup:hooks` installs the safety defaults (built-in Bash sandbox and standard hooks); `/setup:sandbox` sets up Sandcastle for unattended agents; `/setup:ts-deep-modules` enforces deep-module package boundaries in TS repos |
+| `setup` | `/setup:engineering` configures a repo for the engineering skills; `/setup:hooks` installs the safety defaults (built-in Bash sandbox and standard hooks); `/setup:sandbox` sets up Sandcastle for unattended agents; `/setup:ts-deep-modules` enforces deep-module package boundaries in TS repos; `/setup:create-verification-skill` and `/setup:maintain-verification-skill` generate and maintain a project skill that drives the real app |
 
 ## Install and set up
 
@@ -44,7 +46,7 @@ Reusable Claude Code plugins. Each project chooses its plugins in its committed 
 | Harness (this repo) | Project |
 |---|---|
 | Skills, workflows and prompts | Project commands, paths and conventions (`CLAUDE.md`, `docs/agents/*.md`) |
-| Setup skills and their templates | What they generate: `.claude/settings.json`, `.claude/hooks/`, `.sandcastle/` |
+| Setup skills and their templates | What they generate: `.claude/settings.json`, `.claude/hooks/`, `.sandcastle/`, `.claude/skills/verify-<app>/` |
 | The guardrails list and its verdict triggers | The picks and their config (CI, lint rules, Stryker, …) |
 | Safety defaults, incl. the default network allowlist | Extra allowlist domains the project needs |
 | | Secrets (`.env`, `.sandcastle/.env`), check commands, labels, how many agents run in parallel |
@@ -120,6 +122,7 @@ Setup skills write files the project then owns; see [Harness vs project](#harnes
 - **`/setup:hooks`**: safety defaults: the built-in Bash sandbox and the standard Claude Code hooks.
 - **`/setup:sandbox`**: Sandcastle for unattended agents: each `ready-for-agent` issue runs in a native sandbox on `agent/<issue#>` and ends as an open PR. Only when the guardrails verdict is **now**.
 - **`/setup:ts-deep-modules`**: dependency-cruiser boundaries for deep-module packages; calls `codebase-design`.
+- `/setup:create-verification-skill` (from pstack): generates `.claude/skills/verify-<app>/`, a project skill that launches and drives the real app and captures evidence, with a feature map. `/setup:maintain-verification-skill` re-checks the map against source and the live app and ships one PR of fixes.
 - **Guardrails**: `/engineering:wayfinder https://github.com/Torfeltorfel/harness/blob/main/setup/guardrails.md`.
 
 ### Call edges
@@ -183,6 +186,8 @@ Who calls whom without you typing it. A call only works when the target is model
 | **`setup:hooks`** | user | own | Safety defaults: Bash sandbox and standard hooks |
 | **`setup:sandbox`** | user | own | Sandcastle factory: one PR per `ready-for-agent` issue |
 | **`setup:ts-deep-modules`** | user | own | Deep-module package boundaries in TS |
+| `setup:create-verification-skill` | user | pstack | Generate a project skill that drives the real app |
+| `setup:maintain-verification-skill` | user | pstack | Keep that skill and its feature map honest |
 
 ## Output style
 
